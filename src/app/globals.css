@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Дизайн-токены SEAM. В разметке цвета, размеры и пропорции берутся только отсюда.
+ * Тема одна, светлая: белый фон, чёрный текст, без акцентных цветов, теней и скруглений.
+ * Исключения — мягкая тень под белым текстом плиток категорий (--text-shadow-tile)
+ * и подвал в бежево-коричневых тонах hero-фото (--footer-*).
+ */
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Фон фото товара в карточке: равен фону снимков, чтобы фото не отделялось швом */
+  --color-surface: var(--surface);
+  /* Фон студийного снимка на странице «О бренде»: им заполняется место вокруг фото */
+  --color-hero: var(--hero);
+  /* Белый текст поверх фото (hero, плитки категорий) */
+  --color-inverse-foreground: var(--inverse-foreground);
+  /* Подвал: светлый беж, тёмно-коричневый текст, название бренда цветом стены с hero-фото */
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-wordmark: var(--footer-wordmark);
+  /* Затемнение фото под белым текстом в плитках категорий */
+  --color-scrim: var(--scrim);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+}
+
+@theme {
+  --container-page: 90rem;
+
+  /* Название бренда в подвале не выше 45% экрана */
+  --spacing-wordmark: 45svh;
+  /* Отступ липких колонок (фильтры, описание товара) от шапки */
+  --spacing-below-header: calc(var(--header-h) + 1.5rem);
+  --spacing-below-header-max: calc(100svh - var(--header-h) - 1.5rem);
+  /* Ширина колонки фильтров и миниатюр галереи */
+  --spacing-filters: 15rem;
+  --spacing-thumb: 4.5rem;
+  /* Корзина на телефоне — почти на весь экран */
+  --spacing-drawer: 92svh;
+  /* Окно входа на телефоне — почти весь экран; dvh учитывает открытую клавиатуру */
+  --spacing-auth: 94dvh;
+
+  --text-caption: 0.6875rem;
+  --text-caption--line-height: 1rem;
+  --text-display: clamp(3.5rem, 17vw, 5.5rem);
+  --text-display--line-height: 0.9;
+  --text-display-wide: clamp(4rem, 8vw, 8rem);
+  --text-display-wide--line-height: 0.9;
+
+  --tracking-caps: 0.18em;
+  --tracking-logo: 0.34em;
+  --tracking-heading: 0.06em;
+  --tracking-display: -0.035em;
+
+  --aspect-product: 4 / 5;
+  --aspect-tile: 8 / 9;
+
+  /* Тень под белым текстом плиток: буквы читаются и там, где заходят на светлую одежду модели */
+  --text-shadow-tile: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 10px rgb(0 0 0 / 0.3);
+
+  --animate-fade-in: fade-in 500ms ease-out both;
+  /* Мигающая каретка в ячейках поля кода подтверждения */
+  --animate-caret-blink: caret-blink 1s ease-out infinite;
+
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+:root {
+  --header-h: 3.5rem;
+  --gutter: 1rem;
+
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #111111;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --accent: #f5f5f5;
+  --accent-foreground: #111111;
+  --destructive: #b42318;
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: #111111;
+  --radius: 0.125rem;
+
+  --surface: #f0f0f0;
+  --hero: #f7f7f6;
+  --inverse-foreground: #ffffff;
+  --footer: #ece3d7;
+  --footer-foreground: #3b2c20;
+  --footer-muted: #6e5843;
+  --footer-wordmark: #b79b77;
+  --scrim: rgb(0 0 0 / 0.2);
+  /*
+   * Затемнение hero под белым текстом (контраст не ниже AA, ТЗ 4.2): полоса под шапкой,
+   * мягкий низ кадра и локальное пятно под подписями — там светлые брюки модели.
+   */
+  --scrim-top: rgb(0 0 0 / 0.5);
+  --scrim-edge: rgb(0 0 0 / 0.35);
+  --scrim-text: rgb(0 0 0 / 0.7);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --header-h: 4rem;
+    --gutter: 2.5rem;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Каталог: колонка фильтров + сетка товаров */
+@utility catalog-layout {
+  display: grid;
+  grid-template-columns: var(--spacing-filters) minmax(0, 1fr);
+  column-gap: 2.5rem;
+}
+
+/* Нижний отступ с учётом «чёлки»/жестовой полосы на телефонах */
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Горизонтальная прокрутка без полосы (галерея) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  /* Полоса прокрутки страницы скрыта: фото на первом экране идёт до края окна. Прокрутка работает как обычно */
+  html {
+    @apply scrollbar-none font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /*
+   * Hero-фото заполняет экран целиком. Вертикальная версия (9:16) уже вырезана вокруг модели —
+   * по центру. У горизонтальной (1672×941) модель в 50–87% ширины, голова около 60–72%:
+   * фокус 76% держит её в кадре, если окно уже 16:9.
+   */
+  .hero-photo {
+    object-position: 50% 50%;
+  }
+
+  @media (orientation: landscape) {
+    .hero-photo {
+      object-position: 76% 50%;
+    }
+  }
+
+  /* Затемнение hero под белым текстом: ровное по всему кадру и сильнее у краёв с текстом */
+  .hero-scrim {
+    background-color: var(--scrim);
+    background-image:
+      radial-gradient(ellipse 60% 35% at 50% 80%, var(--scrim-text), transparent 70%),
+      linear-gradient(
+        to bottom,
+        var(--scrim-top),
+        transparent 25%,
+        transparent 55%,
+        var(--scrim-edge)
+      );
+  }
+}
